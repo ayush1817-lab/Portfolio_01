@@ -1,4 +1,4 @@
-import photoAsset from "@/assets/ayush-photo.jpeg.png";
+import photoAsset from "@/assets/ayush.png.JPG";
 import { experience, stack } from "@/content/portfolio";
 import { SectionHeading } from "./SectionHeading";
 import { ResumeLinks } from "./ResumeLinks";
