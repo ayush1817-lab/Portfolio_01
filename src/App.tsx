@@ -20,9 +20,9 @@ export default function App() {
       <TopNav />
       <main id="main" className="min-h-screen bg-paper font-sans text-ink antialiased">
         <Hero />
+        <About />
         <Projects id="projects" items={projects.slice(0, 3)} />
         <SmallBuilds />
-        <About />
         <Testimonials />
         <ConnectBanner />
       </main>
