@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowDown, ArrowUpRight, Pause, Play } from "lucide-react";
 import { profile, projects } from "@/content/portfolio";
 import { buildUrl, cards, type BuildSlug } from "@/builds/content";
 import { DetenteMotif, MotifHold, PipelineMotif, VoiceMotif } from "@/builds/components/Visuals";
@@ -67,12 +67,45 @@ const entries: Entry[] = [
 
 /**
  * Hero, Index posture: the name and one line, then the work itself as the
- * lead. Hovering or focusing a row shows that project in the preview frame.
+ * lead. The preview advances automatically while visible; hovering or focusing
+ * a row selects it and temporarily suspends rotation.
  */
 export function Hero() {
   const [active, setActive] = useState(0);
   const current = entries[active];
   const reduce = useReducedMotion();
+  const previewRef = useRef<HTMLElement>(null);
+  const [previewVisible, setPreviewVisible] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+  const [indexHovered, setIndexHovered] = useState(false);
+  const [indexFocused, setIndexFocused] = useState(false);
+  const [previewHovered, setPreviewHovered] = useState(false);
+  const [previewFocused, setPreviewFocused] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  // Do not rotate a hidden mobile preview or a preview outside the viewport.
+  useEffect(() => {
+    const el = previewRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setPreviewVisible(entry.isIntersecting && entry.intersectionRatio >= 0.1);
+    }, { threshold: [0, 0.1] });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const syncVisibility = () => setPageVisible(!document.hidden);
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => document.removeEventListener("visibilitychange", syncVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (reduce || paused || !previewVisible || !pageVisible || indexHovered || indexFocused || previewHovered || previewFocused) return;
+    const timer = window.setTimeout(() => setActive((i) => (i + 1) % entries.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [active, reduce, paused, previewVisible, pageVisible, indexHovered, indexFocused, previewHovered, previewFocused]);
 
   return (
     <section
@@ -145,7 +178,16 @@ export function Hero() {
           </div>
 
           {/* ── the work index ─────────────────────────────── */}
-          <ol aria-label="All work" className="mt-12 border-t border-line lg:mt-14">
+          <ol
+            aria-label="All work"
+            className="mt-12 border-t border-line lg:mt-14"
+            onMouseEnter={() => setIndexHovered(true)}
+            onMouseLeave={() => setIndexHovered(false)}
+            onFocusCapture={() => setIndexFocused(true)}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setIndexFocused(false);
+            }}
+          >
             {entries.map((e, i) => (
               <li
                 key={e.key}
@@ -203,7 +245,16 @@ export function Hero() {
         </div>
 
         {/* ── preview of the row in focus ────────────────── */}
-        <figure className="relative hidden lg:col-span-5 lg:block lg:pt-6">
+        <figure
+          ref={previewRef}
+          className="relative hidden lg:col-span-5 lg:block lg:pt-6"
+          onMouseEnter={() => setPreviewHovered(true)}
+          onMouseLeave={() => setPreviewHovered(false)}
+          onFocusCapture={() => setPreviewFocused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setPreviewFocused(false);
+          }}
+        >
           <HeroArt className="-right-16 -top-10 -z-10 h-[115%] w-[115%] xl:-right-24" />
           <div className="relative aspect-[6/7] overflow-hidden rounded-3xl border border-line bg-paper-3 shadow-frame">
             {/* Build motifs hold their still frame here; they animate in the Builds section. */}
@@ -213,7 +264,7 @@ export function Hero() {
                   key={e.key}
                   aria-hidden={i !== active}
                   className={cn(
-                    "absolute inset-0 transition-[opacity,transform] duration-500 ease-[var(--ease-expo)]",
+                    "absolute inset-0 transition-[opacity,transform] duration-500 ease-[var(--ease-expo)] motion-reduce:transition-none",
                     i === active
                       ? "translate-y-0 scale-100 opacity-100"
                       : "translate-y-4 scale-[1.03] opacity-0",
@@ -224,9 +275,26 @@ export function Hero() {
               ))}
             </MotifHold.Provider>
           </div>
-          <figcaption className="mt-4 flex items-baseline justify-between gap-6" aria-live="polite">
-            <span className="max-w-[40ch] text-body text-ink">{current.line}</span>
-            <span className="shrink-0 text-small text-ink-soft">{current.kind}</span>
+          <figcaption className="mt-4">
+            <div className="flex items-start justify-between gap-4">
+              <span className="max-w-[40ch] text-body text-ink">{current.line}</span>
+              <span className="shrink-0 text-small text-ink-soft">{current.kind}</span>
+            </div>
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <span className="text-small tabular-nums text-ink-soft" aria-hidden>
+                {String(active + 1).padStart(2, "0")} / {String(entries.length).padStart(2, "0")}
+              </span>
+              {!reduce && (
+                <button
+                  type="button"
+                  onClick={() => setPaused((value) => !value)}
+                  className="focus-glow inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-small text-ink transition-colors hover:border-ink"
+                >
+                  {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
+                  {paused ? "Play previews" : "Pause previews"}
+                </button>
+              )}
+            </div>
           </figcaption>
         </figure>
       </div>
