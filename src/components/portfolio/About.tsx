@@ -13,8 +13,8 @@ const facts = [
 ];
 
 const paragraphs = [
-  "I'm Ayush, a Product Designer based in Dublin, currently pursuing my MSc in Human-Computer Interaction at UCD.",
-  "My journey from mathematics to 3D animation and product design has shaped how I think, combining logical problem-solving with creativity and an understanding of how people interact with technology.",
+  "I'm Ayush, a Product Designer based in Dublin".,
+  "I came to design through maths and 3D animation. I loved working out why something was true, and seeing how a tiny change in timing could make an animated character feel completely different. That mix drew me to study Human-Computer Interaction at UCD.Helping me shape how I think, combining logical problem-solving with creativity and an understanding of how people interact with technology.",
   "I enjoy exploring problems, questioning assumptions, and turning ideas into working experiences. From educational games and internal business tools to my own digital products, I've learned that building, testing, and sometimes getting things wrong are all part of designing something useful.",
   "I'm particularly interested in AI, automation, and creating experiences that make complex technology feel simple and human.",
 ];
