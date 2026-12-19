@@ -1,31 +1,52 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
-    <title>OptiApply case study — Ayush Ramawat</title>
-    <meta
-      name="description"
-      content="A product-design case study: how a resume analyzer evolved into a job-search workflow that keeps consequential decisions with the candidate."
-    />
-    <meta property="og:title" content="OptiApply: automation should remove effort, not agency" />
-    <meta
-      property="og:description"
-      content="How a resume analyzer became a connected job-search workflow, and where AI should stop."
-    />
-    <meta property="og:type" content="article" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter+Tight:ital,wght@0,300..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
-  </head>
-
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/case-study/main.tsx"></script>
-  </body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OptiApply · Ayush Ramawat</title>
+<meta name="description" content="How I designed OptiApply to help candidates review AI edits to their CVs and discover relevant jobs.">
+<meta property="og:title" content="OptiApply · Would you put that on your CV?">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Ayush Ramawat’s product design case study on CV editing, candidate control and job discovery.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#101723;background:#fcfcfb;font:18px/1.56 "Segoe UI",Arial,sans-serif;--blue:#184dd3;--line:#cbd2df}main,nav,footer{width:min(1120px,89%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:24px 0;font-size:16px}nav{border-bottom:1px solid var(--line)}nav strong{font-size:21px;letter-spacing:-.05em}a{color:inherit;text-underline-offset:5px}a:hover{color:var(--blue)}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.055em;font-weight:650;text-wrap:balance}h1{font-size:clamp(54px,6.6vw,92px);margin:18px 0 25px}h2{font-size:clamp(33px,3.8vw,52px);margin:16px 0 22px}h3{font-size:25px;letter-spacing:-.03em}p{color:#344154;max-width:60ch}p+p{margin-top:16px}small,dt,.eyebrow{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.085em;color:var(--blue)}em{color:var(--blue);font-style:normal}section,header{padding:clamp(55px,6.2vw,90px) 0;border-bottom:1px solid var(--line)}header,.pair,.story{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.story{grid-template-columns:34% 1fr;gap:9%;align-items:start}.stage{background-color:#e4ebff;background-image:radial-gradient(#bacbf5 1px,transparent 1px);background-size:16px 16px;padding:8% 6%;border-radius:8px}.paper{background:white;border:1px solid #ced8ee;border-radius:6px;box-shadow:0 12px 30px #1c3d801a;padding:clamp(16px,2.4vw,35px)}.paper p{font-size:17px;color:#192335;margin:7px 0 18px}.paper .row{margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:14px}.paper small{color:#535e70;font-size:11px}mark{background:#dce7ff;color:#113eac}button,.visit,summary{font:600 15px/1.3 "Segoe UI",Arial,sans-serif;cursor:pointer}button,.visit{padding:13px 18px;min-height:44px;background:white;border:1px solid #aeb9d0;color:#162037;border-radius:6px}.visit,.primary,button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}button:hover,.visit:hover{background:#0b307e;color:white}.visit{display:inline-block;text-decoration:none;margin-top:24px}.actions{display:flex;gap:8px;flex-wrap:wrap}#answer{margin:16px 0 0;font-size:15px;min-height:3em;color:#32405d}dl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}dd{margin-top:4px;font-size:16px;font-weight:600}figure{min-width:0}figcaption,.note{font-size:14px;color:#4a586d;margin-top:10px}.shot{display:block;width:100%;border:1px solid #d5dce7;cursor:zoom-in;padding:0;overflow:hidden;background:white}.shot:hover{outline:2px solid var(--blue)}img{width:100%;display:block}.shot img{max-height:490px;object-fit:contain;background:white}details{margin-top:22px}summary{color:var(--blue);padding:10px 0}details p{font-size:16px}figure+details{margin-top:12px}.navshot{margin-top:28px}.navshot button{font-size:14px;padding:10px 12px}.navshot figure{margin-top:14px}.band{background:#102555;color:white;padding:clamp(24px,4vw,58px);margin:38px 0 0}.band small{color:#b4caff}.band p{color:#d5e0fc;font-size:16px}.number{font-weight:600;letter-spacing:-.065em;font-size:clamp(50px,8vw,100px);line-height:1.2}.number span{color:#aec6ff;font-size:.55em}.dots{display:grid;grid-template-columns:repeat(109,minmax(0,1fr));gap:3px;margin:26px 0}.dots i{height:5px;background:#819bce;border-radius:1px}.dots i:last-child{background:#fbe179;outline:2px solid #fbe179}.changes{margin-top:32px}.changes div{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:34% 1fr;gap:9%}dialog{border:none;padding:18px;max-width:94vw;background:white}dialog::backdrop{background:#101723de}dialog img{max-width:85vw;width:auto;max-height:74vh;object-fit:contain}dialog form{text-align:right;margin-bottom:8px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #df7717;outline-offset:3px}
+@media(max-width:820px){header,.story,.pair,.changes div{grid-template-columns:1fr;gap:18px}dl{grid-template-columns:1fr 1fr}.story h2{margin-bottom:0}header{padding-top:40px}.dots{gap:1px}.dots i{height:3px}body{font-size:17px}.stage{padding:18px 12px}h1{font-size:clamp(43px,9vw,66px)}.paper p{font-size:16px}.actions button{flex-grow:1}.navshot button{font-size:13px;padding:9px}.band{padding:20px}.number{font-size:48px}nav,footer{font-size:14px}}
+</style></head><body>
+<nav id="top"><strong>Ayush Ramawat<em>.</em></strong><a href="https://ayush1817-lab.github.io/Portfolio_01/#projects">← All work</a></nav>
+<main><header><div><div class="eyebrow">OptiApply &nbsp; / &nbsp; Product design & development</div><h1>Would you put <em>that</em> on your CV?</h1>
+<p>In one OptiApply suggestion, the AI took a sentence about shadowing a production team and made it sound like I’d run the analysis myself.</p><p>It read well. But if an interviewer asked what I’d done, I’d have to defend every word.</p>
+<a class="visit" href="https://www.howtosolve.online/" target="_blank" rel="noopener noreferrer">Explore OptiApply ↗</a></div>
+<div class="stage"><div class="paper"><div class="row"><strong>Review a CV edit</strong><small>Interactive example</small></div>
+<small>Original</small><p>“<mark>Shadowed production team</mark> to map the existing workflow and pinpoint where time was being lost”</p>
+<small>AI suggestion</small><p>“<mark>Conducted workflow analysis</mark> with production team to identify time-loss bottlenecks and inform automation strategy”</p>
+<div class="actions"><button id="apply" class="primary">Apply this change</button><button id="skip">Keep original</button></div><p id="answer" aria-live="polite">Which version would you be comfortable explaining in an interview?</p></div></div></header>
+<dl><div><dt>My role</dt><dd>Solo designer & builder</dd></div><div><dt>First prototype</dt><dd>1 week</dd></div><div><dt>First beta</dt><dd>About 2 months</dd></div><div><dt>Early testing</dt><dd>12 volunteers</dd></div></dl>
+<section class="story"><div><small>01 / The first week</small><h2>One more job, one more rewrite</h2></div><div><p>I watched other students spend hours tailoring their CVs. I was doing it too. We could ask AI to improve a bullet, but we still had to find the vacancy, read the requirements, move text between tools and check every edit.</p>
+<p>I started with the part I could build in a week. Paste a job description and a CV, and OptiApply would rewrite the CV for that role. I used Figma, Lovable, Claude and ChatGPT to design and build the product.</p><p>Over the next few weeks I tested it myself. Two things worried me. The wording could overstate someone’s experience, and the same application could receive inconsistent feedback.</p></div></section>
+<section class="pair"><div><small>02 / Reliability</small><h2>A score needs an explanation</h2><p>A score of 38 out of 100 gave me very little to work with. Seeing which requirements the tool had picked up, and which it thought I’d missed, gave me something I could check.</p>
+<p>I used fixed rules for scoring and AI to interpret the job description. That distinction matters. Even a consistent calculation can produce different results if the model extracts different requirements.</p>
+<p class="note">The score is OptiApply’s estimate. It can’t predict an employer’s decision.</p></div>
+<div><div class="actions navshot" id="switch"><button aria-pressed="true">Role</button><button aria-pressed="false">Score</button><button aria-pressed="false">Breakdown</button></div>
+<figure  style="margin-top:14px"><button class="shot" aria-label="Enlarge Job analysis"><img alt="Job analysis · Check the skills and activities the model extracted." src="../../src/assets/optiapply/optimizer-03.png"></button><figcaption>Job analysis · Check the skills and activities the model extracted. Select to enlarge.</figcaption></figure> <figure hidden style="margin-top:14px"><button class="shot" aria-label="Enlarge Match score"><img alt="Match score · Five of 28 requirements matched in this example." src="../../src/assets/optiapply/optimizer-07.png"></button><figcaption>Match score · Five of 28 requirements matched in this example. Select to enlarge.</figcaption></figure> <figure hidden style="margin-top:14px"><button class="shot" aria-label="Enlarge Breakdown"><img alt="Breakdown · Inspect each requirement individually." src="../../src/assets/optiapply/optimizer-06.png"></button><figcaption>Breakdown · Inspect each requirement individually. Select to enlarge.</figcaption></figure></div></section>
+<section class="pair"><div><figure  style="margin-top:14px"><button class="shot" aria-label="Enlarge Suggested improvements"><img alt="Suggested improvements · The first edit is the example at the top of this page." src="../../src/assets/optiapply/optimizer-02.png"></button><figcaption>Suggested improvements · The first edit is the example at the top of this page. Select to enlarge.</figcaption></figure></div><div><small>03 / Candidate control</small><h2>Who signs off on the final version?</h2>
+<p>I originally wanted to automate everything from searching to applying. Testing made me reconsider where that should stop. A candidate needs a chance to catch a change in meaning, even when the sentence sounds better.</p>
+<p>I put the original and suggested wording together, explained the edit and let people accept or skip each one. If a bullet needs a number, the tool asks the candidate. They can leave it blank.</p>
+<p>Before downloading, candidates confirm they’ve checked the changes. That last step gives them a moment to review the whole CV. It can’t guarantee that every detail is accurate.</p></div></section>
+<section><div class="story"><div><small>04 / Hunt Mode</small><h2>I still had to find the job</h2></div><div><p>Once I could tailor a CV, I kept going back to the same company career pages. I wanted that work to happen overnight.</p><p>I built Hunt Mode so people could pick companies, set target roles and exclude terms. It filters listings before spending money on AI scoring, then sends a shortlist. The candidate decides whether to apply.</p></div></div>
+<div class="band"><small>One scan against my own profile</small><div class="number">1,963 <span>postings →</span> 1 <span>match</span></div><div class="dots" aria-hidden="true"></div><p>Each mark represents a posting. The highlighted one is the role Hunt Mode surfaced. I’d need to review a sample of the discarded jobs to know how many suitable roles it missed.</p></div></section>
+<section><div class="story"><div><small>05 / Beta feedback</small><h2>Two different limits</h2></div><div><p>About two months in, I recruited 12 volunteers through Reddit, Twitter and LinkedIn. Their biggest complaint was that the directory of roughly 200 companies left out employers they wanted to follow.</p><p>They also wanted to monitor more than 20 companies for free. I’d picked that number as a starting estimate to manage API costs. The feedback made me separate what people could find from what the system could afford to monitor.</p></div></div>
+<div class="changes"><div><h3>What I shipped</h3><p>I expanded the company directory and added a Jobs page with filters. People can browse openings directly, even when they don’t want to set up monitoring.</p></div>
+<div><h3>What remains open</h3><p>Testers also wanted more precise job analysis. I’d compare repeated runs of the same job description against a manually checked list of requirements, then look for differences that change a candidate’s score.</p></div></div></section>
+<section class="story"><div><small>06 / Live product</small><h2>What I’d measure next</h2></div><div><p>OptiApply is live. I haven’t received follow-up feedback to establish whether the changes saved time or led to interviews.</p><p>I’d start by asking people to mark which recommendations they’d actually apply for and why. Before charging for wider discovery, I’d want to know whether monitoring more companies gives them better options.</p><a class="visit" href="https://www.howtosolve.online/jobs" target="_blank" rel="noopener noreferrer">Browse the jobs page ↗</a></div></section></main>
+<footer><a href="#top">↑ Back to top</a><a href="https://ayush1817-lab.github.io/Portfolio_01/work/conscious-connections/">Conscious Connections →</a></footer>
+<dialog aria-label="Product screenshot"><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
+<script>
+const find=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const apply=find('#apply'),skip=find('#skip'),answer=find('#answer');
+function decide(accept){
+answer.textContent=accept?'Suggested version selected. Could you describe the analysis you conducted? If you only observed it, keep the original.':'Original retained. “Shadowed” makes the extent of your involvement clear.';
+apply.setAttribute('aria-pressed',String(accept));skip.setAttribute('aria-pressed',String(!accept));apply.classList.remove('primary')
+}
+apply.onclick=()=>decide(true);skip.onclick=()=>decide(false);
+const panels=all('#switch ~ figure'),tabs=all('#switch button');
+tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)));panels.forEach((p,j)=>p.hidden=i!==j)});
+const modal=find('dialog'),large=find('dialog img');
+all('.shot').forEach(b=>b.onclick=()=>{const im=b.querySelector('img');large.src=im.src;large.alt=im.alt;modal.showModal()});
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+const dots=find('.dots');for(let i=0;i<1963;i++)dots.append(document.createElement('i'));
+</script></body></html>
