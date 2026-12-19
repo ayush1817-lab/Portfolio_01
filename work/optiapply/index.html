@@ -1,14 +1,106 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OptiApply · Ayush Ramawat</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OptiApply · Ayush Ramawat</title>
 <meta name="description" content="How I designed OptiApply to help candidates review AI edits to their CVs and discover relevant jobs.">
 <meta property="og:title" content="OptiApply · Would you put that on your CV?">
 <meta property="og:type" content="article">
 <meta property="og:description" content="Ayush Ramawat’s product design case study on CV editing, candidate control and job discovery.">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter+Tight:ital,wght@0,300..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
 <style>
-*{box-sizing:border-box}body{margin:0;color:#101723;background:#fcfcfb;font:18px/1.56 "Segoe UI",Arial,sans-serif;--blue:#184dd3;--line:#cbd2df}main,nav,footer{width:min(1120px,89%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:24px 0;font-size:16px}nav{border-bottom:1px solid var(--line)}nav strong{font-size:21px;letter-spacing:-.05em}a{color:inherit;text-underline-offset:5px}a:hover{color:var(--blue)}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.055em;font-weight:650;text-wrap:balance}h1{font-size:clamp(54px,6.6vw,92px);margin:18px 0 25px}h2{font-size:clamp(33px,3.8vw,52px);margin:16px 0 22px}h3{font-size:25px;letter-spacing:-.03em}p{color:#344154;max-width:60ch}p+p{margin-top:16px}small,dt,.eyebrow{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.085em;color:var(--blue)}em{color:var(--blue);font-style:normal}section,header{padding:clamp(55px,6.2vw,90px) 0;border-bottom:1px solid var(--line)}header,.pair,.story{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.story{grid-template-columns:34% 1fr;gap:9%;align-items:start}.stage{background-color:#e4ebff;background-image:radial-gradient(#bacbf5 1px,transparent 1px);background-size:16px 16px;padding:8% 6%;border-radius:8px}.paper{background:white;border:1px solid #ced8ee;border-radius:6px;box-shadow:0 12px 30px #1c3d801a;padding:clamp(16px,2.4vw,35px)}.paper p{font-size:17px;color:#192335;margin:7px 0 18px}.paper .row{margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:14px}.paper small{color:#535e70;font-size:11px}mark{background:#dce7ff;color:#113eac}button,.visit,summary{font:600 15px/1.3 "Segoe UI",Arial,sans-serif;cursor:pointer}button,.visit{padding:13px 18px;min-height:44px;background:white;border:1px solid #aeb9d0;color:#162037;border-radius:6px}.visit,.primary,button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}button:hover,.visit:hover{background:#0b307e;color:white}.visit{display:inline-block;text-decoration:none;margin-top:24px}.actions{display:flex;gap:8px;flex-wrap:wrap}#answer{margin:16px 0 0;font-size:15px;min-height:3em;color:#32405d}dl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}dd{margin-top:4px;font-size:16px;font-weight:600}figure{min-width:0}figcaption,.note{font-size:14px;color:#4a586d;margin-top:10px}.shot{display:block;width:100%;border:1px solid #d5dce7;cursor:zoom-in;padding:0;overflow:hidden;background:white}.shot:hover{outline:2px solid var(--blue)}img{width:100%;display:block}.shot img{max-height:490px;object-fit:contain;background:white}details{margin-top:22px}summary{color:var(--blue);padding:10px 0}details p{font-size:16px}figure+details{margin-top:12px}.navshot{margin-top:28px}.navshot button{font-size:14px;padding:10px 12px}.navshot figure{margin-top:14px}.band{background:#102555;color:white;padding:clamp(24px,4vw,58px);margin:38px 0 0}.band small{color:#b4caff}.band p{color:#d5e0fc;font-size:16px}.number{font-weight:600;letter-spacing:-.065em;font-size:clamp(50px,8vw,100px);line-height:1.2}.number span{color:#aec6ff;font-size:.55em}.dots{display:grid;grid-template-columns:repeat(109,minmax(0,1fr));gap:3px;margin:26px 0}.dots i{height:5px;background:#819bce;border-radius:1px}.dots i:last-child{background:#fbe179;outline:2px solid #fbe179}.changes{margin-top:32px}.changes div{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:34% 1fr;gap:9%}dialog{border:none;padding:18px;max-width:94vw;background:white}dialog::backdrop{background:#101723de}dialog img{max-width:85vw;width:auto;max-height:74vh;object-fit:contain}dialog form{text-align:right;margin-bottom:8px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #df7717;outline-offset:3px}
-@media(max-width:820px){header,.story,.pair,.changes div{grid-template-columns:1fr;gap:18px}dl{grid-template-columns:1fr 1fr}.story h2{margin-bottom:0}header{padding-top:40px}.dots{gap:1px}.dots i{height:3px}body{font-size:17px}.stage{padding:18px 12px}h1{font-size:clamp(43px,9vw,66px)}.paper p{font-size:16px}.actions button{flex-grow:1}.navshot button{font-size:13px;padding:9px}.band{padding:20px}.number{font-size:48px}nav,footer{font-size:14px}}
+.case-content {padding-top:calc(4rem + env(safe-area-inset-top))}
+@media(min-width:1024px){.case-content{padding-top:calc(5rem + env(safe-area-inset-top))}}
+.case-content dialog{margin:auto}
+.case-content button{cursor:pointer}
+.case-content .shot img{margin-inline:auto}
+.case-content .zoom:after{text-align:center}
+.case-content a:not(.visit,.cta,.jump a){text-decoration:underline}
+.case-content .next-case{display:flex;justify-content:flex-end;width:min(1120px,89%);margin:auto;padding:28px 0;font-size:16px}
+.case-content *{box-sizing:border-box}
+.case-content{margin:0;color:#101723;background:#fcfcfb;font:18px/1.56 "Segoe UI",Arial,sans-serif;--blue:#184dd3;--line:#cbd2df}
+.case-content main{width:min(1120px,89%);margin:auto}
+.case-content .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.case-content a{color:inherit;text-underline-offset:5px}
+.case-content a:hover{color:var(--blue)}
+.case-content h1, .case-content h2, .case-content h3, .case-content p, .case-content figure, .case-content dl, .case-content dd{margin:0}
+.case-content h1, .case-content h2, .case-content h3{line-height:1.04;letter-spacing:-.055em;font-weight:650;text-wrap:balance}
+.case-content h1{font-size:clamp(54px,6.6vw,92px);margin:18px 0 25px}
+.case-content h2{font-size:clamp(33px,3.8vw,52px);margin:16px 0 22px}
+.case-content h3{font-size:25px;letter-spacing:-.03em}
+.case-content p{color:#344154;max-width:60ch}
+.case-content p+p{margin-top:16px}
+.case-content small, .case-content dt, .case-content .eyebrow{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.085em;color:var(--blue)}
+.case-content em{color:var(--blue);font-style:normal}
+.case-content section, .case-content header{padding:clamp(55px,6.2vw,90px) 0;border-bottom:1px solid var(--line)}
+.case-content header, .case-content .pair, .case-content .story{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.case-content .story{grid-template-columns:34% 1fr;gap:9%;align-items:start}
+.case-content .stage{background-color:#e4ebff;background-image:radial-gradient(#bacbf5 1px,transparent 1px);background-size:16px 16px;padding:8% 6%;border-radius:8px}
+.case-content .paper{background:white;border:1px solid #ced8ee;border-radius:6px;box-shadow:0 12px 30px #1c3d801a;padding:clamp(16px,2.4vw,35px)}
+.case-content .paper p{font-size:17px;color:#192335;margin:7px 0 18px}
+.case-content .paper .row{margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.case-content .paper small{color:#535e70;font-size:11px}
+.case-content mark{background:#dce7ff;color:#113eac}
+.case-content button, .case-content .visit, .case-content summary{font:600 15px/1.3 "Segoe UI",Arial,sans-serif;cursor:pointer}
+.case-content button, .case-content .visit{padding:13px 18px;min-height:44px;background:white;border:1px solid #aeb9d0;color:#162037;border-radius:6px}
+.case-content .visit, .case-content .primary, .case-content button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.case-content button:hover, .case-content .visit:hover{background:#0b307e;color:white}
+.case-content .visit{display:inline-block;text-decoration:none;margin-top:24px}
+.case-content .actions{display:flex;gap:8px;flex-wrap:wrap}
+.case-content #answer{margin:16px 0 0;font-size:15px;min-height:3em;color:#32405d}
+.case-content dl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.case-content dd{margin-top:4px;font-size:16px;font-weight:600}
+.case-content figure{min-width:0}
+.case-content figcaption, .case-content .note{font-size:14px;color:#4a586d;margin-top:10px}
+.case-content .shot{display:block;width:100%;border:1px solid #d5dce7;cursor:zoom-in;padding:0;overflow:hidden;background:white}
+.case-content .shot:hover{outline:2px solid var(--blue)}
+.case-content img{width:100%;display:block}
+.case-content .shot img{max-height:490px;object-fit:contain;background:white}
+.case-content details{margin-top:22px}
+.case-content summary{color:var(--blue);padding:10px 0}
+.case-content details p{font-size:16px}
+.case-content figure+details{margin-top:12px}
+.case-content .navshot{margin-top:28px}
+.case-content .navshot button{font-size:14px;padding:10px 12px}
+.case-content .navshot figure{margin-top:14px}
+.case-content .band{background:#102555;color:white;padding:clamp(24px,4vw,58px);margin:38px 0 0}
+.case-content .band small{color:#b4caff}
+.case-content .band p{color:#d5e0fc;font-size:16px}
+.case-content .number{font-weight:600;letter-spacing:-.065em;font-size:clamp(50px,8vw,100px);line-height:1.2}
+.case-content .number span{color:#aec6ff;font-size:.55em}
+.case-content .dots{display:grid;grid-template-columns:repeat(109,minmax(0,1fr));gap:3px;margin:26px 0}
+.case-content .dots i{height:5px;background:#819bce;border-radius:1px}
+.case-content .dots i:last-child{background:#fbe179;outline:2px solid #fbe179}
+.case-content .changes{margin-top:32px}
+.case-content .changes div{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:34% 1fr;gap:9%}
+.case-content dialog{border:none;padding:18px;max-width:94vw;background:white}
+.case-content dialog::backdrop{background:#101723de}
+.case-content dialog img{max-width:85vw;width:auto;max-height:74vh;object-fit:contain}
+.case-content dialog form{text-align:right;margin-bottom:8px}
+.case-content button:focus-visible, .case-content a:focus-visible, .case-content summary:focus-visible{outline:3px solid #df7717;outline-offset:3px}
+
+@media(max-width:820px){.case-content header, .case-content .story, .case-content .pair, .case-content .changes div{grid-template-columns:1fr;gap:18px}
+.case-content dl{grid-template-columns:1fr 1fr}
+.case-content .story h2{margin-bottom:0}
+.case-content header{padding-top:40px}
+.case-content .dots{gap:1px}
+.case-content .dots i{height:3px}
+.case-content{font-size:17px}
+.case-content .stage{padding:18px 12px}
+.case-content h1{font-size:clamp(43px,9vw,66px)}
+.case-content .paper p{font-size:16px}
+.case-content .actions button{flex-grow:1}
+.case-content .navshot button{font-size:13px;padding:9px}
+.case-content .band{padding:20px}
+.case-content .number{font-size:48px}
+}
+
 </style></head><body>
-<nav id="top"><strong>Ayush Ramawat<em>.</em></strong><a href="https://ayush1817-lab.github.io/Portfolio_01/#projects">← All work</a></nav>
-<main><header><div><div class="eyebrow">OptiApply &nbsp; / &nbsp; Product design & development</div><h1>Would you put <em>that</em> on your CV?</h1>
+<a href="#case-study" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:bg-paper focus:p-3">Skip to case study</a>
+<div id="portfolio-header"></div>
+<div class="case-content">
+<main id="case-study"><header><div><div class="eyebrow">OptiApply &nbsp; / &nbsp; Product design & development</div><h1>Would you put <em>that</em> on your CV?</h1>
 <p>In one OptiApply suggestion, the AI took a sentence about shadowing a production team and made it sound like I’d run the analysis myself.</p><p>It read well. But if an interviewer asked what I’d done, I’d have to defend every word.</p>
 <a class="visit" href="https://www.howtosolve.online/" target="_blank" rel="noopener noreferrer">Explore OptiApply ↗</a></div>
 <div class="stage"><div class="paper"><div class="row"><strong>Review a CV edit</strong><small>Interactive example</small></div>
@@ -33,8 +125,11 @@
 <div class="changes"><div><h3>What I shipped</h3><p>I expanded the company directory and added a Jobs page with filters. People can browse openings directly, even when they don’t want to set up monitoring.</p></div>
 <div><h3>What remains open</h3><p>Testers also wanted more precise job analysis. I’d compare repeated runs of the same job description against a manually checked list of requirements, then look for differences that change a candidate’s score.</p></div></div></section>
 <section class="story"><div><small>06 / Live product</small><h2>What I’d measure next</h2></div><div><p>OptiApply is live. I haven’t received follow-up feedback to establish whether the changes saved time or led to interviews.</p><p>I’d start by asking people to mark which recommendations they’d actually apply for and why. Before charging for wider discovery, I’d want to know whether monitoring more companies gives them better options.</p><a class="visit" href="https://www.howtosolve.online/jobs" target="_blank" rel="noopener noreferrer">Browse the jobs page ↗</a></div></section></main>
-<footer><a href="#top">↑ Back to top</a><a href="https://ayush1817-lab.github.io/Portfolio_01/work/conscious-connections/">Conscious Connections →</a></footer>
+<div class="next-case"><a href="https://ayush1817-lab.github.io/Portfolio_01/work/conscious-connections/">Conscious Connections →</a></div>
 <dialog aria-label="Product screenshot"><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
+</div>
+<div id="portfolio-footer"></div>
+<script type="module" src="/src/case-study/portfolio-shell.tsx"></script>
 <script>
 const find=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const apply=find('#apply'),skip=find('#skip'),answer=find('#answer');
